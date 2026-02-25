@@ -1,0 +1,38 @@
+---
+import ContactItem from "./contact-item.astro";
+
+const contact = {
+  title: "Contact Details",
+  offices: [
+    {
+      title: "Office 1",
+      details: [
+        {
+          text: "1234 5678",
+        },
+        {
+          text: "email@example.com",
+        },
+      ],
+    },
+    {
+      title: "Office 2",
+      details: [
+        {
+          text: "email2@example.com",
+        },
+      ],
+    },
+  ],
+};
+---
+
+{
+  contact.offices.map((office) => (
+    <>
+      {office.details.map((detail) => (
+        <ContactItem name={detail.text} />
+      ))}
+    </>
+  ))
+}
